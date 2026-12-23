@@ -1133,6 +1133,12 @@
    "at": "2026-08-22"
   },
   {
+   "id": "deploy-on-every-work-branch",
+   "kind": "rejection",
+   "at": "2026-12-23",
+   "title": "Deploying Meera on every claude/** push; now only the ship branch deploys, and Vercel branch previews are off team-wide"
+  },
+  {
    "id": "teardown-coverage-check",
    "kind": "decision",
    "title": "Every optional AppState field must be wiped by teardown or exempted in writing (4th instance ended the class)",
@@ -2688,6 +2694,11 @@
    "src": "ci-deploy-unpinned-project",
    "rel": "caused_by",
    "dst": "ci-secrets-live"
+  },
+  {
+   "src": "deploy-on-every-work-branch",
+   "rel": "part_of",
+   "dst": "ci-deploy-unpinned-project"
   },
   {
    "src": "native-watch-already-wired",
