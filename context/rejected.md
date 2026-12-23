@@ -1536,6 +1536,33 @@ cannot also satisfy.
 
 ---
 
+## `deploy-on-every-work-branch`: any `claude/**` push replaced production (2026-12-23)
+
+**Tried:** `deploy-web.yml` ran on `[main, "claude/**"]`, so every push to any
+work branch ran `vercel deploy --prod` on the `meera` project.
+
+**What broke:** nothing here yet, and that is luck. Another repo's research
+commits each started a paid Vercel build: about $60 between 15 and 22 December
+2026, found on the bill. Here the same pattern would cost builds AND put a
+half-finished branch live. A branch cut from `main`, which was 38 commits
+behind the ship branch on 2026-12-23, would have put an August Meera live.
+
+**Now:** it runs only on `claude/ai-companion-app-rkt1lv`. Vercel branch
+previews are also off on all 15 projects in the team
+(`previewDeploymentsDisabled`), tested by a push on `weighted-prime-races` and
+on `cs-website`: neither started a build. This workflow deploys through the
+CLI with `--prod`, so that switch is not expected to stop it, which is why the
+trigger had to change as well.
+
+A branch cut before this change keeps the old trigger, because GitHub reads
+the workflow file from the pushed commit. Merge this into it before pushing.
+
+**Reverses if:** Meera ships from a different branch (replace the name, do not
+widen it), or a review needs per-branch previews. Then turn previews on for
+that one project, with a spend alert set.
+
+---
+
 ## `last-message-wins-cross-tab` — one field's recency deciding all fields
 
 **Tried:** the original two-tab storage listener adopted the other tab's
